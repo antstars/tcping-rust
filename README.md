@@ -76,6 +76,8 @@ tcping <HOST> <PORT> [OPTIONS]
 
 Use `tcping --help` to see all available options.
 
+The timeout applies to each resolved address, so a probe may take up to the timeout multiplied by the number of addresses. Session elapsed time uses a monotonic clock; on some platforms, time spent while the machine is suspended may not be included.
+
 ---
 
 <h2 id="简体中文">简体中文</h2>
@@ -147,3 +149,5 @@ tcping <主机名或IP> <端口> [选项]
    ```
 
 你可以通过运行 `tcping --help` 来查看所有的命令行参数帮助。
+
+超时时间分别应用于 DNS 解析出的每个地址，因此单次探测最长可能达到“超时时间 × 地址数”。会话耗时使用单调时钟；部分平台上，设备休眠期间可能不会计入耗时。
